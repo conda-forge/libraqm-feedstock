@@ -12,7 +12,7 @@ source:
     - patches/0001-undef-NDEBUG-for-tests.patch
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
@@ -22,11 +22,15 @@ outputs:
         file: build
     requirements:
       build:
+        - if: build_platform != host_platform
+          then: python
+        - if: build_platform != host_platform
+          then: cross-python_${{ host_platform }}
         - ${{ stdlib('c') }}
         - ${{ compiler('c') }}
         - meson
         - ninja
-        - pkg-config
+        - pkgconf
       host:
         - freetype
         - fribidi
@@ -66,7 +70,7 @@ outputs:
     tests:
       - requirements:
           run:
-            - pkg-config
+            - pkgconf
         script:
           - pkg-config --print-errors --exact-version "${{ version }}" raqm
 
