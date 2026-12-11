@@ -22,10 +22,6 @@ outputs:
         file: build
     requirements:
       build:
-        - if: build_platform != host_platform
-          then: python
-        - if: build_platform != host_platform
-          then: cross-python_${{ host_platform }}
         - ${{ stdlib('c') }}
         - ${{ compiler('c') }}
         - meson
